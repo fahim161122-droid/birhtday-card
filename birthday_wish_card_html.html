@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Card for MALAK</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 500px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 2.5em;
+    }
+
+    .name {
+      font-size: 2em;
+      color: #ff6f61;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      font-size: 1.1em;
+      color: #333;
+      margin-top: 15px;
+      line-height: 1.6;
+      min-height: 150px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+  <h1>🎉 Happy Birthday 🎂</h1>
+  <div class="name">MALAK 💖</div>
+
+  <div class="message" id="text"></div>
+
+  <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d" alt="birthday">
+</div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8c8b1d0.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const message = `عيد ميلاد سعيد يا صديقتي العزيزة ملاك. اليوم هو ذكرى ميلادك، وبفضل الله، التقيتُ بشخصٍ رائعٍ مثلك. كم هو محظوظٌ أن ألتقي بواحدةٍ من أجمل الناس في هذا العالم، وأشعرُ دائمًا بالامتنان لذلك. أتمنى لكِ السعادة طوال حياتكِ، وأن يبارك الله فيكِ ويحفظكِ من كل مكروهٍ في الدنيا والآخرة. أنتِ تستحقين كل حب الناس في هذا العالم. أردتُ أن أقول لكِ الكثير، لكنني دائمًا ما أعجز أمام جمالكِ
+
+— FAHIM 💖`;
+
+  let i = 0;
+  function typeWriter() {
+    if (i < message.length) {
+      document.getElementById("text").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typeWriter, 40);
+    }
+  }
+  typeWriter();
+
+  // Fireworks
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function createFirework(x, y) {
+    for (let i = 0; i < 50; i++) {
+      particles.push({
+        x: x,
+        y: y,
+        vx: Math.random() * 6 - 3,
+        vy: Math.random() * 6 - 3,
+        alpha: 1
+      });
+    }
+  }
+
+  function animate() {
+    ctx.fillStyle = 'rgba(0,0,0,0.1)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= 0.01;
+
+      ctx.fillStyle = 'rgba(255,255,255,' + p.alpha + ')';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (p.alpha <= 0) {
+        particles.splice(index, 1);
+      }
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  setInterval(() => {
+    createFirework(Math.random() * canvas.width, Math.random() * canvas.height);
+  }, 800);
+
+  animate();
+</script>
+
+</body>
+</html>
